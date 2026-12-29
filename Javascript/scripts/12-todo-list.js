@@ -16,23 +16,29 @@ function renderTodoList() {
     const html =
       `<div>${name}</div>
         <div> ${dueDate}</div>
-         <button onclick="
-        //  The splice() method adds and/or removes array elements. The splice() method overwrites the original array.
-            todoList.splice(${index}, 1);
-            renderTodoList();
-         " class="delete-todo-button">Delete</button>
+         <button 
+         " class="delete-todo-button
+         js-delete-todo-button">Delete</button>
         `;
     todoListisHTML += html;
   });
 
   document.querySelector('.js-todo-list')
     .innerHTML = todoListisHTML;
+
+  document.querySelectorAll('.js-delete-todo-button')
+    .forEach((deletebutton, index) => {
+      deletebutton.addEventListener('click', () => {
+        todoList.splice(index, 1);
+            renderTodoList();
+      })
+    });
 }
 
-document.querySelector('.js-add-todo-button')
-.addEventListener('click', () =>{
-  addTodo();
-});
+// document.querySelector('.js-add-todo-button')
+// .addEventListener('click', () =>{
+//   addTodo();
+// });
 
 function addTodo() {
   const inputElement = document.querySelector('.js-name-input');

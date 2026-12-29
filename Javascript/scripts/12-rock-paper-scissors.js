@@ -24,9 +24,13 @@ if(!score) {
 let isAutoplaying = false;
 let intervalId;
 
+
+const autoPaly = () => {
+
+};
 function autoPlay() {
     if (!isAutoplaying) {
-        intervalId = setInterval(function () {
+        intervalId = setInterval(() => {
             const playerMove = pickComputerMove();
             playGame(playerMove);
         }, 1000);
@@ -36,6 +40,11 @@ function autoPlay() {
         isAutoplaying = false;
     }
 }
+
+document.querySelector('.js-rock-button')
+    .addEventListener('click', () => {
+        playGame('rock');
+    });
 
 function playGame(playerMove) {
     const computerMove = pickComputerMove();
